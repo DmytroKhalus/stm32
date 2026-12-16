@@ -1,0 +1,9 @@
+build/
+.vscode/
+NOTES.md
+*.o
+*.d
+*.elf
+*.bin
+*.hex
+*.map
