@@ -7,7 +7,7 @@ extern uint32_t _edata;
 extern uint32_t _sbss;
 extern uint32_t _ebss;
 
-int main(void);
+extern int main(void);
 
 void Reset_Handler(void) {
     uint32_t *src = &_sidata;
@@ -32,12 +32,13 @@ void Default_Handler(void) {
     }
 }
 
-extern void SysTick_Handler(void);
+//extern void SysTick_Handler(void);
+
 
 void SysTick_Handler(void) __attribute__((weak, alias("Default_Handler")));
 
 void NMI_Handler(void)        __attribute__((weak, alias("Default_Handler")));
-void HardFault_Handler(void)  __attribute__((weak, alias("Default_Handler")));
+//void HardFault_Handler(void)  __attribute__((weak, alias("Default_Handler")));
 void MemManage_Handler(void)  __attribute__((weak, alias("Default_Handler")));
 void BusFault_Handler(void)   __attribute__((weak, alias("Default_Handler")));
 void UsageFault_Handler(void) __attribute__((weak, alias("Default_Handler")));
@@ -45,15 +46,22 @@ void SVC_Handler(void)        __attribute__((weak, alias("Default_Handler")));
 void DebugMon_Handler(void)   __attribute__((weak, alias("Default_Handler")));
 void PendSV_Handler(void)     __attribute__((weak, alias("Default_Handler")));
 
-__attribute__((section(".isr_vector")))
+void HardFault_Handler_C(void) {
+    while (1) {
+    }
+}
 
 __attribute__((naked)) void HardFault_Handler(void) {
     __asm volatile (
-        "ldr r0, =estack\n"
+        "ldr r0, =_estack\n"
         "mov sp, r0\n"
         "bl HardFault_Handler_C\n"
+        "b .\n"
     );
 }
+
+
+__attribute__((section(".isr_vector")))
 const uint32_t vector_table[] = {
     (uint32_t)&_estack,            // 0: Вершина стека (MSP)
     (uint32_t)&Reset_Handler,      // 1: Reset

@@ -54,4 +54,7 @@ typedef struct {
 #define GPIOB  ((GPIO_TypeDef *)GPIOB_BASE)
 #define GPIOC  ((GPIO_TypeDef *)GPIOC_BASE)
 
+#define __enable_irq() __asm volatile("cpsie i" : : : "memory")
+#define __disable_irq() __asm volatile("cpsid i" : : : "memory")
+
 #endif
