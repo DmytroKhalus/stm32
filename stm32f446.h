@@ -8,6 +8,12 @@
 #define GPIOB_BASE  0x40020400U
 #define GPIOC_BASE  0x40020800U
 #define SysTick_BASE 0xE000E010U
+#define SHPR3 (*(volatile uint32_t*) 0xE000ED20)
+#define ICSR (*(volatile uint32_t*)  0xE000ED04)
+
+#define ICSR_PENDSV_ENABLE ( 1U << 28)
+#define XPSP_THUMB_MODE (1U << 24 )
+#define PEND_SV_LOW_PRIORITY (0xF << 20)
 
 typedef struct{
     volatile uint32_t CTRL;
