@@ -13,6 +13,7 @@ add_executable(firmware.elf
     startup.c
     main.c
     bsp.c
+    crtos.c
 )
 
 target_compile_options(firmware.elf PRIVATE
