@@ -20,5 +20,7 @@ int Thread_init(Thread  *thread,
                 uint32_t stackCount);
 void CRTOS_RequestSwitch(void);
 void CRTOS_Init(void);
+void CRTOS_Yield(void);
+void CRTOS_Tick(void);
 
 #endif

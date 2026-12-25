@@ -10,7 +10,8 @@ void LED_TASK(){
   
 
     while (1) {
-     
+      GPIOA->BSRR= PA6_ON | PA7_OFF;
+      
       BSP_LED_On();
     
       BSP_Delay(SECOND); // Delay for 1 second
@@ -19,17 +20,13 @@ void LED_TASK(){
 
       BSP_Delay(SECOND); // Delay for 1 second
 
-      CRTOS_SelectNext();
-  
-      CRTOS_RequestSwitch();
     }
 }
 void SECOND_COUNTER(void){
   while(1){
   second_thread_counter++;
-  CRTOS_SelectNext();
+  GPIOA->BSRR= PA7_ON | PA6_OFF;
   
-  CRTOS_RequestSwitch();
   }
 }
 int main(void) {
@@ -42,9 +39,9 @@ int main(void) {
   CRTOS_AddThread(&first);
   CRTOS_AddThread(&second);
 
+  
   CRTOS_SelectNext();
   
   CRTOS_RequestSwitch();
-  
  
 }
