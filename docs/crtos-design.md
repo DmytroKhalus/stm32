@@ -28,3 +28,5 @@ through PendSV using the Process Stack Pointer (PSP).
 
 The measured signal confirms successful execution
 of the LED task.
+
+[Raw PulseView capture](preemptive_scheduling.sr)
