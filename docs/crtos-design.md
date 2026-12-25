@@ -29,6 +29,7 @@ through PendSV using the Process Stack Pointer (PSP).
 The measured signal confirms successful execution
 of the LED task.
 
+
 ## Preemptive Round-Robin Scheduling
 
 Preemptive multitasking was implemented using
@@ -56,3 +57,6 @@ PendSV saves and restores the thread context.
 
 The complementary GPIO signals confirm periodic
 round-robin switching between two threads.
+
+[Raw PulseView capture](preemptive_scheduling.sr)
+
