@@ -3,7 +3,15 @@
 
 #define LED_ON (1U << 5) // PA5
 #define LED_OFF (1U << (5 + 16)) // PA5#
-#define SECOND (1U)
+
+#define PA6_ON (1U << 6) // PA6
+#define PA6_OFF (1U << (6 + 16)) // PA6
+
+#define PA7_ON (1U << 7) // PA7
+#define PA7_OFF (1U << (7 + 16)) // PA7
+
+#define TICK_HZ (1000U)
+#define SECOND (TICK_HZ)
 #define SYS_CLOCK_HZ (16000000U)
 
 #include "stm32f446.h"

@@ -28,17 +28,22 @@ HAL, CMSIS or external RTOS libraries.
 - Custom linker script
 - Interrupt vector table
 - Register-level GPIO control
-- SysTick timer and interrupt handling
+- Configurable SysTick timer
 - Basic HardFault handler
 
 ### CRTOS — Real-Time Operating System
 
 - Thread Control Block (TCB)
 - Static thread registration
-- Round-robin thread selection
+- Independent thread stacks
 - Manual stack frame initialization
 - PendSV priority configuration
 - Initial thread launch using PSP
+- Context saving and restoration using ARM assembly
+- Cooperative multitasking
+- Preemptive round-robin scheduling
+- Configurable system tick (currently 1 kHz)
+- GPIO-based context switch tracing
 - Hardware validation using a logic analyzer
 
 ## Development Roadmap
@@ -49,13 +54,17 @@ HAL, CMSIS or external RTOS libraries.
 - [x] Round-robin thread selection
 - [x] Initial thread context creation
 - [x] First thread launch via PendSV
-- [ ] Context saving and restoration between threads
-- [ ] Preemptive multitasking
+- [x] Context saving and restoration between threads
+- [x] Cooperative multitasking
+- [x] Preemptive multitasking
+- [x] Hardware validation of thread switching
 - [ ] Thread delay and blocking
+- [ ] Idle thread
 - [ ] Synchronization primitives
 - [ ] UART driver
 - [ ] SPI driver
 - [ ] I2C driver
+- [ ] DMA support
 - [ ] W5500 Ethernet communication
 
 ## Project Structure
@@ -69,6 +78,7 @@ HAL, CMSIS or external RTOS libraries.
 | crtos.c / crtos.h | RTOS kernel |
 | main.c | Application and thread examples |
 | CMakeLists.txt | Build configuration |
+| docs/ | Hardware validation and design documentation |
 
 ## Build
 
@@ -81,24 +91,49 @@ The generated executable is `build/firmware.elf`.
 
 ## Hardware Validation
 
-The first CRTOS thread successfully controls
-the onboard LED. Its output signal was captured
-using a logic analyzer.
+### Initial Thread Execution
+
+The first CRTOS thread successfully controls the
+onboard LED. Its output signal was captured using
+a logic analyzer.
 
 - Period: approximately 2 seconds
 - Frequency: approximately 0.5 Hz
 - Duty cycle: approximately 50%
 
+### Preemptive Scheduling
+
+Two independent threads were executed using
+SysTick-driven preemptive round-robin scheduling.
+
+GPIO tracing inside PendSV was used to verify
+periodic context switching on real hardware.
+
+| Parameter | Result |
+|---|---|
+| SysTick frequency | 1 kHz |
+| Time slice | Approximately 1 ms |
+| Trace signal period | Approximately 2 ms |
+| Trace signal frequency | Approximately 500 Hz |
+| Duty cycle | Approximately 50% |
+| Active threads | 2 |
+
 See [Hardware Validation Documentation](docs/crtos-design.md)
-for the test setup and captured signal.
+for the test setup, measurements and captured signals.
 
 ## Project Status
 
-Work in progress. This is an educational project
-focused on learning embedded systems engineering
-and RTOS internals.
+Work in progress. The kernel currently supports
+basic cooperative and preemptive multitasking.
+
+Thread blocking, synchronization and additional
+peripheral drivers are planned for future development.
+
+The current context switch implementation does not
+support floating-point context preservation.
 
 ## Author
 
 Dmytro Khalus
+
 Gdańsk University of Technology

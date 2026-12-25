@@ -6,8 +6,8 @@ static Thread *threadManager[8];
 
 static volatile uint32_t threadCount = 0;
 
-static Thread *currentThread ;
-static Thread *nextThread;  
+static Thread* volatile currentThread ;
+static Thread* volatile nextThread;  
 static uint32_t nextThreadIndex = 0;
 
 static volatile uint32_t pendSV_counter = 0;
@@ -77,10 +77,38 @@ void CRTOS_Init(){
     SHPR3 |= PEND_SV_LOW_PRIORITY;
 }
 __attribute__((naked))void PendSV_Handler(void){
+
    __asm volatile(
+    "ldr r1, =currentThread\n"
+    "ldr r1, [r1]\n"
+    "cmp r1, #0\n"
+    "beq skip\n"
+    "mrs r0, PSP\n"
+    "stmdb r0!, {r4-r11}\n"
+    "str r0,[r1]\n"
+
+    "skip:\n"
     "ldr r1, =nextThread\n"
     "ldr r1, [r1]\n"
     "ldr r0, [r1]\n "
+
+    "ldr r2 , =threadManager\n"
+    "ldr r2 , [r2]\n"
+    "cmp r2 , r1\n"
+    "beq trace_first\n"
+
+    "ldr r3, =0x00400080\n"
+    "b trace_write\n"
+
+
+    "trace_first:\n"
+
+    "ldr r3, =0x00800040\n"
+
+    "trace_write:\n"
+    "ldr r2 , =0x40020000\n"
+    "str r3, [r2, #24]\n"
+
     "ldmia r0!, {r4-r11}\n"
     "msr PSP, r0\n"
     "ldr r2, =currentThread\n"
@@ -89,4 +117,15 @@ __attribute__((naked))void PendSV_Handler(void){
     "bx lr\n"
    );
 
+}
+
+void CRTOS_Yield(void){
+    CRTOS_SelectNext();
+    CRTOS_RequestSwitch();
+}
+
+void CRTOS_Tick(void){
+    if(currentThread!=0){
+        CRTOS_Yield();
+    }
 }
