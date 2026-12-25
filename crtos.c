@@ -77,7 +77,17 @@ void CRTOS_Init(){
     SHPR3 |= PEND_SV_LOW_PRIORITY;
 }
 __attribute__((naked))void PendSV_Handler(void){
+
    __asm volatile(
+    "ldr r1, =currentThread\n"
+    "ldr r1, [r1]\n"
+    "cmp r1, #0\n"
+    "beq skip\n"
+    "mrs r0, PSP\n"
+    "stmdb r0!, {r4-r11}\n"
+    "str r0,[r1]\n"
+
+    "skip:\n"
     "ldr r1, =nextThread\n"
     "ldr r1, [r1]\n"
     "ldr r0, [r1]\n "
