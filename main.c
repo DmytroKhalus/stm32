@@ -7,26 +7,16 @@ _Alignas(8) static uint32_t ledStack[128];
 _Alignas(8) static uint32_t ledStack2[128];
 static volatile uint32_t second_thread_counter = 0;
 void LED_TASK(){
-  
-
-    while (1) {
-      GPIOA->BSRR= PA6_ON | PA7_OFF;
-      
-      BSP_LED_On();
-    
-      BSP_Delay(SECOND); // Delay for 1 second
-
-      BSP_LED_Off();
-
-      BSP_Delay(SECOND); // Delay for 1 second
-
-    }
+  while (1) {
+    BSP_LED_On();
+    CRTOS_Sleep(SECOND);
+    BSP_LED_Off();
+    CRTOS_Sleep(SECOND);
+  }
 }
 void SECOND_COUNTER(void){
   while(1){
   second_thread_counter++;
-  GPIOA->BSRR= PA7_ON | PA6_OFF;
-  
   }
 }
 int main(void) {
@@ -39,9 +29,6 @@ int main(void) {
   CRTOS_AddThread(&first);
   CRTOS_AddThread(&second);
 
-  
-  CRTOS_SelectNext();
-  
   CRTOS_RequestSwitch();
  
 }
